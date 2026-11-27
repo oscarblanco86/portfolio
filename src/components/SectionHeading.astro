@@ -1,0 +1,35 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  subtitle?: string;
+}
+const { index, title, subtitle } = Astro.props;
+---
+
+<div class="heading">
+  <span class="index mono">{index}</span>
+  <h2>{title}</h2>
+  {subtitle && <p>{subtitle}</p>}
+</div>
+
+<style>
+  .heading {
+    margin-bottom: clamp(32px, 5vw, 56px);
+    max-width: 640px;
+  }
+  .index {
+    display: block;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+  }
+  p {
+    margin: 14px 0 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+</style>

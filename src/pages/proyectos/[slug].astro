@@ -1,0 +1,111 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, role, year, status, stack, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${title} · Caso de estudio`} description={summary}>
+  <article class="container case">
+    <a href="/#proyectos" class="back mono">← Todos los proyectos</a>
+
+    <header>
+      <StatusBadge status={status} />
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+
+      <dl class="meta">
+        <div><dt>Rol</dt><dd>{role}</dd></div>
+        <div><dt>Año</dt><dd>{year}</dd></div>
+        <div class="wide">
+          <dt>Stack</dt>
+          <dd class="stack">{stack.map((s) => <span class="tag">{s}</span>)}</dd>
+        </div>
+      </dl>
+
+      {
+        (demo || repo) && (
+          <div class="links">
+            {demo && <a href={demo} class="btn btn-primary" target="_blank" rel="noopener">Ver demo ↗</a>}
+            {repo && <a href={repo} class="btn" target="_blank" rel="noopener">Código ↗</a>}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case {
+    padding-block: clamp(40px, 7vw, 72px) clamp(64px, 10vw, 112px);
+  }
+  .back {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 40px;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  header {
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    letter-spacing: -0.035em;
+    margin-top: 16px;
+  }
+  .summary {
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin: 18px 0 0;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 20px 32px;
+    margin: 36px 0 0;
+  }
+  .meta .wide {
+    grid-column: 1 / -1;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+  dd {
+    margin: 0;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>
