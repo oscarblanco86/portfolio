@@ -11,7 +11,7 @@ highlights:
   - Funciona sin conexión y sincroniza después
   - Auth y almacenamiento con Supabase
 featured: true
-order: 3
+order: 4
 ---
 
 > **Plantilla.** Sustituye este contenido cuando construyas el proyecto.

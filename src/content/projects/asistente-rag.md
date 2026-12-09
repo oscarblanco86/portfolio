@@ -11,7 +11,7 @@ highlights:
   - Suite de evals para medir precisión
   - Streaming de respuestas y control de costes por consulta
 featured: true
-order: 2
+order: 3
 ---
 
 > **Plantilla.** Sustituye este contenido cuando construyas el proyecto. Mantén la estructura: es lo que lee un reclutador técnico.
